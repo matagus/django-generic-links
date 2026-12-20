@@ -20,9 +20,6 @@ classifiers = [
     "Environment :: Console",
     "Environment :: Web Environment",
     "Framework :: Django",
-    "Framework :: Django :: 4.2",
-    "Framework :: Django :: 5.0",
-    "Framework :: Django :: 5.1",
     "Framework :: Django :: 5.2",
     "Framework :: Django :: 6.0",
     "Framework :: Django :: 6.1",
@@ -33,11 +30,12 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
-    "Django>=4.2",
+    "Django>=5.2",
 ]
 
 [project.optional-dependencies]
@@ -102,18 +100,6 @@ create-demo-data = "python example_project/manage.py create_demo_data"
 
 # Test environment
 [[tool.hatch.envs.test.matrix]]
-django = ["4.2"]
-python = ["3.12"]
-
-[[tool.hatch.envs.test.matrix]]
-django = ["5.0"]
-python = ["3.12", "3.13"]
-
-[[tool.hatch.envs.test.matrix]]
-django = ["5.1"]
-python = ["3.12", "3.13"]
-
-[[tool.hatch.envs.test.matrix]]
 django = ["5.2"]
 python = ["3.12", "3.13", "3.14"]
 
@@ -123,7 +109,7 @@ python = ["3.12", "3.13", "3.14"]
 
 [[tool.hatch.envs.test.matrix]]
 django = ["6.1"]
-python = ["3.12", "3.13", "3.14"]
+python = ["3.12", "3.13", "3.14", "3.15"]
 
 [tool.hatch.envs.test]
 dependencies = ["coverage[toml]", "django~={matrix:django}.0"]
