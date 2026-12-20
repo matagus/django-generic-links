@@ -1,4 +1,4 @@
-# django-compat-bot configuration (pilot: dry-run → PR-only).
+# django-compat-bot configuration (PR-only mode: opens review PRs, no auto-merge).
 repo = "matagus/django-generic-links"
 module = "generic_links"
 version_file = "generic_links/__init__.py"
@@ -16,8 +16,8 @@ typecheck = "hatch run typecheck"
 precommit = "pre-commit run --all-files"
 
 [policy]
-dry_run = true            # pilot default; flip to false for PR-only mode
-auto_merge_minors = false # phase 2+
+dry_run = false           # PR-only mode: bot opens PRs for detected changes
+auto_merge_minors = false # never auto-merge; all PRs wait for human review
 max_repair_attempts = 3
 repair_timeout_minutes = 20
 allowed_files = [
