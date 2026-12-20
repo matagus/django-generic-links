@@ -1,0 +1,29 @@
+# django-compat-bot configuration (pilot: dry-run → PR-only).
+repo = "matagus/django-generic-links"
+module = "generic_links"
+version_file = "generic_links/__init__.py"
+ci_workflow = ".github/workflows/ci.yml"
+
+[docs]
+readme = "README.md"
+index = "docs/index.md"
+contributing = "CONTRIBUTING.md"
+
+[gate]
+# hatch expands `test:test` across the whole matrix (no test-matrix env here)
+test = "hatch run test:test"
+typecheck = "hatch run typecheck"
+precommit = "pre-commit run --all-files"
+
+[policy]
+dry_run = true            # pilot default; flip to false for PR-only mode
+auto_merge_minors = false # phase 2+
+max_repair_attempts = 3
+repair_timeout_minutes = 20
+allowed_files = [
+    "pyproject.toml",
+    ".github/workflows/ci.yml",
+    "README.md",
+    "docs/index.md",
+    "CONTRIBUTING.md",
+]

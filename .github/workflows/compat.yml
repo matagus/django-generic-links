@@ -1,0 +1,19 @@
+# Automated Django/Python compatibility maintenance via django-compat-bot.
+# Weekly cron + manual dispatch; pilot runs in dry-run (no PR) by default.
+name: Compat
+on:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, Monday 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry-run (no PR)
+        type: boolean
+        default: true
+jobs:
+  update:
+    uses: matagus/django-compat-bot/.github/workflows/compat-update.yml@v1
+    with:
+      config: compat.toml
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || true }}
+    secrets: inherit
