@@ -1,0 +1,10 @@
+{
+  "changed": [
+    ".github/workflows/ci.yml",
+    "CONTRIBUTING.md",
+    "README.md",
+    "docs/index.md",
+    "pyproject.toml"
+  ],
+  "dry_run": false
+}

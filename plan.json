@@ -1,0 +1,36 @@
+{
+  "empty": false,
+  "breaking": true,
+  "branch": "auto/python-3.15-drop-django-4.2-drop-django-5.0-drop-django-5.1",
+  "title": "compat: add Python 3.15; drop EOL Django 4.2, 5.0, 5.1",
+  "summary": [
+    "- Add Python 3.15 (Django 6.1)",
+    "- Drop Django 4.2 (EOL 2026-04-07)",
+    "- Drop Django 5.0 (EOL 2025-04-02)",
+    "- Drop Django 5.1 (EOL 2025-12-03)"
+  ],
+  "adds_django": [],
+  "adds_python": [
+    {
+      "version": "3.15",
+      "djangos": [
+        "6.1"
+      ]
+    }
+  ],
+  "drops_django": [
+    {
+      "version": "4.2",
+      "eol": "2026-04-07"
+    },
+    {
+      "version": "5.0",
+      "eol": "2025-04-02"
+    },
+    {
+      "version": "5.1",
+      "eol": "2025-12-03"
+    }
+  ],
+  "drops_python": []
+}
